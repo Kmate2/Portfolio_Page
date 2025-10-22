@@ -1,0 +1,99 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Poppins:wght@100..900&display=swap");
+
+@import "tailwindcss";
+@reference "tailwindcss";
+
+@theme {
+  --font-bodyFont: "Poppins", sans-serif;
+  --font-titleFont: "Montserrat", sans-serif;
+
+  --color-bodyColor: #212428;
+  --color-lightText: #c4cfde;
+  --color-designColor: #4db33d;
+  --color-inputColor: #333;
+  --color-githubColor: #333;
+  --color-linkedIncolor: #0a66c2;
+  --color-gmailColor: #c71610;
+  --color-nodejsColor: #215732;
+  --color-reactColor: #61dbfb;
+  --color-skillsColor: #ffffff;
+  --color-htmlColor: #ff0000;
+  --color-CssColor: #264de4;
+  --color-JsColor: #f0db4f;
+  --color-SqlColor: #e34c26;
+  --color-CsharpColor: #682876;
+  --color-MongoColor: #4db33d;
+  --color-pythonColor: #4b8bbe;
+  --color-dsaColor: #e34c26;
+  --color-DockerColor: #2496ed;
+  --color-JavaColor: #f89820;
+  --color-SpringColor: #6db33f;
+  --color-FlaskColor: #000000;
+  --color-TypescriptColor: #3178c6;
+  --color-MuiColor: #007fff;
+  --color-PostgresColor: #336791;
+
+  --shadow-shadowOne: 10px 10px 19px #1c1e22, -10px -10px 19px #262a2e;
+
+  --breakpoint-xs: 320px;
+  --breakpoint-sm: 375px;
+  --breakpoint-sml: 500px;
+  --breakpoint-md: 667px;
+  --breakpoint-mdl: 768px;
+  --breakpoint-lg: 960px;
+  --breakpoint-lgl: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
+@layer utilities {
+  .bg-boxBg {
+    background-image: linear-gradient(145deg, #1e2024, #23272b);
+  }
+}
+
+@layer components {
+  .bannerIcon {
+    @apply w-16 h-16 bg-black/25 text-gray-200 text-xl inline-flex items-center justify-center rounded-md shadow-shadowOne hover:bg-black/40 hover:-translate-y-1 transition-all hover:text-designColor cursor-pointer duration-300;
+  }
+
+  .resumeLi {
+    @apply w-full h-20 bg-black/25 text-xl text-gray-300 flex items-center justify-center cursor-pointer hover:bg-black/40 duration-300 border-[1px] rounded-none;
+  }
+
+  .bgOpacity {
+    @apply bg-black/40;
+  }
+
+  .contactInput {
+    @apply w-full h-12 rounded-lg border-b-[1px] border-b-gray-600 bg-[#333] text-lightText px-4 active:outline-none focus-visible:outline-inputColor outline-none focus-visible:border-b-transparent duration-300;
+  }
+
+  .contactTextArea {
+    @apply w-full rounded-lg border-b-[1px] border-b-gray-600 bg-[#333] text-lightText px-4 py-2 active:outline-none focus-visible:outline-inputColor outline-none focus-visible:border-b-transparent duration-300 resize-none;
+  }
+}
+
+.active {
+  color: white;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 12px !important;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-track {
+  background: black;
+}
+::-webkit-scrollbar-thumb {
+  background: #212428;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4db33d;
+  width: 10px;
+}
