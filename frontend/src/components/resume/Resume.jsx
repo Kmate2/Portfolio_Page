@@ -4,66 +4,73 @@ import Education from "./Education";
 import Skills from "./Skills";
 import Experience from "./Experience";
 
+const TABS = {
+  EDUCATION: "education",
+  SKILLS: "skills",
+  EXPERIENCE: "experience",
+};
+
 const Resume = () => {
-  const [educationData, setEducationData] = useState(true);
-  const [skillData, setSkillData] = useState(false);
-  const [experienceData, setExperienceData] = useState(false);
+  const [activeTab, setActiveTab] = useState(TABS.EDUCATION);
+
+  const isActive = (tab) =>
+    activeTab === tab ? "border-designColor rounded-lg" : "border-transparent";
 
   return (
     <section id="resume" className="w-full py-20 border-b-[1px] border-b-black">
       <div className="flex justify-center items-center text-center">
         <Title title="" des="My Resume" />
       </div>
+
       <div>
         <ul className="w-full grid grid-cols-1 md:grid-cols-3 xl:grid-cols-3">
           <li
-            onClick={() =>
-              setEducationData(true) &
-              setSkillData(false) &
-              setExperienceData(false) &
-              setAchievementData(false)
-            }
-            className={`${
-              educationData
-                ? "border-designColor rounded-lg"
-                : "border-transparent"
-            } resumeLi`}
+            className={`${isActive(
+              TABS.EDUCATION
+            )} resumeLi flex items-center justify-center`}
           >
-            Education
+            <button
+              type="button"
+              className="w-full h-full flex items-center justify-center text-center focus:outline-none"
+              onClick={() => setActiveTab(TABS.EDUCATION)}
+            >
+              Education
+            </button>
           </li>
+
           <li
-            onClick={() =>
-              setEducationData(false) &
-              setSkillData(true) &
-              setExperienceData(false) &
-              setAchievementData(false)
-            }
-            className={`${
-              skillData ? "border-designColor rounded-lg" : "border-transparent"
-            } resumeLi`}
+            className={`${isActive(
+              TABS.SKILLS
+            )} resumeLi flex items-center justify-center`}
           >
-            Professional Skills
+            <button
+              type="button"
+              className="w-full h-full flex items-center justify-center text-center focus:outline-none"
+              onClick={() => setActiveTab(TABS.SKILLS)}
+            >
+              Professional Skills
+            </button>
           </li>
+
           <li
-            onClick={() =>
-              setEducationData(false) &
-              setSkillData(false) &
-              setExperienceData(true) &
-              setAchievementData(false)
-            }
-            className={`${
-              experienceData
-                ? "border-designColor rounded-lg"
-                : "border-transparent"
-            } resumeLi`}
+            className={`${isActive(
+              TABS.EXPERIENCE
+            )} resumeLi flex items-center justify-center`}
           >
-            Experience
+            <button
+              type="button"
+              className="w-full h-full flex items-center justify-center text-center focus:outline-none"
+              onClick={() => setActiveTab(TABS.EXPERIENCE)}
+            >
+              Experience
+            </button>
           </li>
         </ul>
       </div>
-      {educationData && <Education />}
-      {skillData && <Skills />}
-      {experienceData && <Experience />}
+
+      {activeTab === TABS.EDUCATION && <Education />}
+      {activeTab === TABS.SKILLS && <Skills />}
+      {activeTab === TABS.EXPERIENCE && <Experience />}
     </section>
   );
 };
